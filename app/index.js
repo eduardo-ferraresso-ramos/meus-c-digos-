@@ -1,7 +1,7 @@
 
 const divP = document.getElementById("catalogo"); 
 const input = document.getElementById("INPUT");
-
+const botom = document.getElementById("botom");
 const produtos = [
     [ "Emília",
       "Boneco da emilia do sitio do picapáu amarelo",
@@ -41,29 +41,28 @@ const produtos = [
     ],
 ];
 
-
 input.addEventListener("input", mostrarProdutosFiltrados);
-
+botom.addEventListener("click", mostrarProdutosFiltrados);
 
 function mostrarProdutosFiltrados() {
-  const valorDigitado = input.value.trim().toLowerCase();
+    const valorDigitado = input.value.trim().toLowerCase();
     divP.innerHTML = "";
-  
-      const produtosFiltrados = produtos.filter((produto) => {
-       return (
+    const produtosFiltrados = produtos.filter((produto) => {
+        return (
             produto[0].toLowerCase().includes(valorDigitado) ||
             produto[1].toLowerCase().includes(valorDigitado) ||
             produto[2].toLowerCase().includes(valorDigitado)
         );
-
     });
-
 
     produtosFiltrados.forEach((produto) => {
 
+        const coluna = document.createElement("div");
+      coluna.className = "col-12 col-sm-6 col-lg-4 d-flex justify-content-center";
+
         const divF = document.createElement("div");
-        divF.className = "produto";
-        
+        divF.className = "produto card";
+
         const imagem = document.createElement("img");
 
         imagem.src = produto[4];
@@ -77,11 +76,9 @@ function mostrarProdutosFiltrados() {
         p.textContent = produto[1];
 
         const p2 = document.createElement("p");
-
         p2.textContent = produto[2];
 
         const p3 = document.createElement("p");
-
         p3.textContent = produto[3];
 
         divF.appendChild(imagem);
@@ -89,12 +86,16 @@ function mostrarProdutosFiltrados() {
         divF.appendChild(p);
         divF.appendChild(p2);
         divF.appendChild(p3);
-        divP.appendChild(divF);
+
+        coluna.appendChild(divF);
+        divP.appendChild(coluna);
 
     });
 
 }
+
 mostrarProdutosFiltrados();
+
 
 
 
